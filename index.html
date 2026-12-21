@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coldmirror — No Illusions</title>
+  <meta name="description" content="A brutally honest AI reflection tool. Type any goal, plan, or excuse and get the truth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </div>
+        <h1>Coldmirror</h1>
+      </div>
+      <p class="tagline">No illusions.</p>
+    </header>
+
+    <!-- Main Input Section -->
+    <main class="main">
+      <div class="input-card" id="inputSection">
+        <label for="userInput" class="input-label">What do you need to face?</label>
+        <textarea 
+          id="userInput" 
+          placeholder="Type any goal, plan, or excuse...\n\nExample: I’ll study 6 hours every day starting tomorrow"
+          rows="5"
+        ></textarea>
+        
+        <button id="reflectBtn" class="reflect-btn">
+          <span class="btn-text">Reflect</span>
+          <span class="btn-loader hidden">
+            <svg class="spinner" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Result Section -->
+      <div class="result-card hidden" id="resultSection">
+        <div class="result-header">
+          <h2>Reflection</h2>
+          <button id="tryAgainBtn" class="try-again-btn">Try another</button>
+        </div>
+
+        <div class="result-content" id="resultContent">
+          <!-- AI response will be injected here -->
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message hidden" id="errorMessage"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Coldmirror — No illusions.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
