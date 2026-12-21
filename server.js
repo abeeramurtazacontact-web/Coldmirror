@@ -1,10 +1,21 @@
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Load local .env if present (no extra dependency needed on Node 22+)
+const envPath = path.join(__dirname, ".env");
+if (typeof process.loadEnvFile === "function" && fs.existsSync(envPath)) {
+  try {
+    process.loadEnvFile(envPath);
+  } catch {
+    // Ignore malformed or unreadable .env
+  }
+}
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
@@ -103,11 +114,45 @@ async function reflectWithGroq(text, systemPrompt, apiKey) {
   return data.choices?.[0]?.message?.content || "No response received.";
 }
 
+function extractErrorDetails(err) {
+  const statusCandidate =
+    err?.status ??
+    err?.statusCode ??
+    err?.data$?.httpMeta?.response?.status ??
+    err?.data$?.error?.code;
+  const status =
+    typeof statusCandidate === "number" && statusCandidate >= 400 && statusCandidate < 600
+      ? statusCandidate
+      : 500;
+  const message =
+    err?.data$?.error?.message ||
+    err?.error?.message ||
+    err?.message ||
+    "Something went wrong. Try again.";
+  return { status, message: String(message) };
+}
+
+async function withRetry(fn, retries = 1) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      const { status } = extractErrorDetails(err);
+      const isTransient = status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
+      if (attempt < retries && isTransient) {
+        await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
 async function reflectWithGemini(text, systemPrompt) {
   const ai = getGeminiClient();
   if (!ai) {
     const error = new Error("Gemini API key is not configured on the server.");
-    error.status = 500;
+    error.status = 503;
     throw error;
   }
 
@@ -115,6 +160,9 @@ async function reflectWithGemini(text, systemPrompt) {
     model: "gemini-helium",
     input: text,
     system_instruction: systemPrompt,
+    generation_config: {
+      thinking_level: "low",
+    },
     store: false,
   });
 
@@ -149,24 +197,39 @@ app.post("/api/reflect", async (req, res) => {
   const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
 
   if (!hasGroqKey && !hasGeminiKey) {
-    return res.status(500).json({
-      error: "AI service is not configured. Check Settings > Secrets.",
+    return res.status(503).json({
+      error:
+        "No AI API key is set yet. Open Settings > Secrets, add GEMINI_API_KEY (or GROQ_API_KEY), and try again.",
     });
   }
 
   try {
-    const content = hasGroqKey
-      ? await reflectWithGroq(text, systemPrompt, groqKey)
-      : await reflectWithGemini(text, systemPrompt);
+    const content = await withRetry(() =>
+      hasGroqKey
+        ? reflectWithGroq(text, systemPrompt, groqKey)
+        : reflectWithGemini(text, systemPrompt)
+    );
 
     return res.json({ content, category, tone });
   } catch (err) {
-    console.error("Reflection error:", err);
-    const status =
-      typeof err?.status === "number" && err.status >= 400 && err.status < 600
-        ? err.status
-        : 500;
-    const message = err?.message || "Something went wrong. Try again.";
+    const { status, message: rawMsg } = extractErrorDetails(err);
+    console.warn(`Reflection error [${status}]: ${rawMsg}`);
+
+    let message = "Something went wrong. Please try again in a moment.";
+    if (
+      status === 403 ||
+      rawMsg.includes("PERMISSION_DENIED") ||
+      rawMsg.includes("API_KEY_INVALID")
+    ) {
+      message =
+        "The configured API key was rejected. Please verify it in Settings > Secrets and try again.";
+    } else if (status === 429 || rawMsg.includes("RESOURCE_EXHAUSTED")) {
+      message =
+        "Rate limit or quota reached. Wait a moment or check your API key quota in Settings > Secrets.";
+    } else if (status === 400) {
+      message = rawMsg;
+    }
+
     return res.status(status).json({ error: message });
   }
 });

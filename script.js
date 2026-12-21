@@ -496,7 +496,8 @@ async function handleReflect() {
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.error || `Request failed (${response.status}). Please try again.`);
+      showError(data.error || `Request failed (${response.status}). Please try again.`);
+      return;
     }
 
     const rawContent = data.content || "No response received.";
@@ -520,8 +521,7 @@ async function handleReflect() {
     updateHeroStats();
     displayCurrentResult(entry);
   } catch (err) {
-    console.error(err);
-    showError(err.message || "Something went wrong. Please try again.");
+    showError(err?.message || "Could not reach the server. Please try again.");
   } finally {
     setLoading(false);
   }
