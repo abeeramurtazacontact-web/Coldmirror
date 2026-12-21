@@ -1,0 +1,8 @@
+{
+  "name": "Coldmirror — No Illusions",
+  "description": "A brutally honest AI reflection tool. Type any goal, plan, or excuse and get the truth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

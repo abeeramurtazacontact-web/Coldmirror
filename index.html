@@ -1,73 +1,428 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coldmirror — No Illusions</title>
   <meta name="description" content="A brutally honest AI reflection tool. Type any goal, plan, or excuse and get the truth." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:title" content="Coldmirror — No Illusions" />
+  <meta property="og:description" content="A brutally honest AI reflection tool. Type any goal, plan, or excuse and get the truth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="logo">
-        <div class="logo-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            <path d="M2 12h20"/>
-          </svg>
-        </div>
-        <h1>Coldmirror</h1>
-      </div>
-      <p class="tagline">No illusions.</p>
-    </header>
+  <div class="app-shell">
+    <!-- Top Bar: 3-zone contract -->
+    <header class="topbar">
+      <a href="#reflect" class="brand" data-nav="reflect">Coldmirror</a>
 
-    <!-- Main Input Section -->
-    <main class="main">
-      <div class="input-card" id="inputSection">
-        <label for="userInput" class="input-label">What do you need to face?</label>
-        <textarea 
-          id="userInput" 
-          placeholder="Type any goal, plan, or excuse...\n\nExample: I’ll study 6 hours every day starting tomorrow"
-          rows="5"
-        ></textarea>
-        
-        <button id="reflectBtn" class="reflect-btn">
-          <span class="btn-text">Reflect</span>
-          <span class="btn-loader hidden">
-            <svg class="spinner" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="30 70"/>
+      <nav class="topnav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="reflect">Reflect</button>
+        <button type="button" class="nav-link" data-nav="journal">Journal</button>
+        <button type="button" class="nav-link" data-nav="moves">Moves</button>
+      </nav>
+
+      <div class="topbar-action">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+          title="Switch theme"
+        >
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span id="themeToggleLabel" class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ===== VIEW 1: REFLECT ===== -->
+      <section id="view-reflect" class="view active" aria-labelledby="reflect-heading">
+        <div class="reflect-grid">
+          <!-- Left Welcome Column -->
+          <div class="welcome-panel">
+            <div class="mascot-frame">
+              <img
+                src="/src/assets/images/coldmirror_mascot_1797870397417.jpg"
+                alt="Coldmirror frosted hand mirror illustration"
+                class="mascot-img"
+                referrerpolicy="no-referrer"
+              />
+              <div class="mascot-fallback hidden" aria-hidden="true">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                  <ellipse cx="32" cy="24" rx="16" ry="20" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M27 22h.01M37 22h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M28 28c2 2 6 2 8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M32 44v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="welcome-copy">
+              <p class="hero-kicker">Honest self-reflection, without the fluff</p>
+              <h1 id="reflect-heading" class="hero-title">Stop lying to yourself gently.</h1>
+              <p class="hero-lead">
+                Share a goal, plan, excuse, or belief about yourself. Coldmirror gives you a calm reality check, exposes the hidden assumption underneath, and hands you one tiny step for today.
+              </p>
+            </div>
+
+            <div class="quiet-stats hidden" id="heroStats" aria-live="polite">
+              <span class="tabular"><strong id="statTotal">0</strong> reflections</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="tabular"><strong id="statStreak">0</strong> day streak</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="tabular"><strong id="statDoneMoves">0</strong> moves done</span>
+            </div>
+          </div>
+
+          <!-- Right Studio Column (Primary Action Anchor) -->
+          <div class="studio-column">
+            <div class="surface-card studio-card" id="inputSection">
+              <div class="selector-group">
+                <label class="field-label">What are you bringing?</label>
+                <div class="segmented" role="radiogroup" aria-label="Reflection category" id="categoryGroup">
+                  <button type="button" class="seg-btn active" data-category="goal" aria-checked="true" role="radio">Goal</button>
+                  <button type="button" class="seg-btn" data-category="plan" aria-checked="false" role="radio">Plan</button>
+                  <button type="button" class="seg-btn" data-category="excuse" aria-checked="false" role="radio">Excuse</button>
+                  <button type="button" class="seg-btn" data-category="statement" aria-checked="false" role="radio">About me</button>
+                </div>
+              </div>
+
+              <div class="selector-group">
+                <label class="field-label">How direct should I be?</label>
+                <div class="segmented segmented-3" role="radiogroup" aria-label="Reflection tone" id="toneGroup">
+                  <button type="button" class="seg-btn" data-tone="gentle" aria-checked="false" role="radio">Gentle</button>
+                  <button type="button" class="seg-btn active" data-tone="honest" aria-checked="true" role="radio">Honest</button>
+                  <button type="button" class="seg-btn" data-tone="blunt" aria-checked="false" role="radio">Blunt</button>
+                </div>
+              </div>
+
+              <div class="textarea-block">
+                <div class="textarea-header">
+                  <label for="userInput" class="field-label">Say it plainly</label>
+                  <span class="char-count tabular" id="charCount">0 / 4000</span>
+                </div>
+                <textarea
+                  id="userInput"
+                  rows="4"
+                  maxlength="4000"
+                  placeholder="Example: I'll study 6 hours every day starting tomorrow."
+                ></textarea>
+              </div>
+
+              <div class="starter-section" id="starterSection">
+                <span class="starter-label">Quick examples</span>
+                <div class="starter-list" id="starterList"></div>
+              </div>
+
+              <div class="error-banner hidden" id="errorMessage" role="alert"></div>
+
+              <button type="button" id="reflectBtn" class="primary-btn">
+                <span class="btn-label">Get Reality Check</span>
+                <span class="btn-loading hidden">
+                  <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" fill="none" stroke-dasharray="32 68"/>
+                  </svg>
+                  <span id="loadingCopy">Polishing the mirror...</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Live Reflection Result -->
+            <div class="surface-card result-card hidden" id="resultSection" aria-live="polite">
+              <div class="result-top">
+                <div class="result-meta-line" id="resultMetaLine"></div>
+                <button type="button" id="tryAgainBtn" class="secondary-btn">Try another</button>
+              </div>
+
+              <p class="result-echo" id="resultEcho"></p>
+              <div class="result-body" id="resultContent"></div>
+
+              <div class="result-actions">
+                <button type="button" id="favoriteCurrentBtn" class="action-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                  <span id="favoriteCurrentLabel">Save</span>
+                </button>
+                <button type="button" id="copyCurrentBtn" class="action-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+                <button type="button" id="shareCardBtn" class="action-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Share card</span>
+                </button>
+                <button type="button" id="answerQuestionBtn" class="action-btn action-btn-accent hidden">
+                  <span>Answer question</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works + Instant Sample Preview -->
+        <section class="intro-showcase" aria-labelledby="how-heading">
+          <div class="how-section">
+            <h2 id="how-heading" class="section-title">How it works</h2>
+            <div class="steps-row">
+              <div class="step-item">
+                <span class="step-num tabular">01</span>
+                <h3 class="step-title">Say it plainly</h3>
+                <p class="step-copy">Type the goal you keep pushing back, the plan that sounds too big, or the excuse you repeat.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num tabular">02</span>
+                <h3 class="step-title">See the blind spot</h3>
+                <p class="step-copy">Get a straight reality check that points out what is likely to break and what you might be avoiding.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num tabular">03</span>
+                <h3 class="step-title">Take one small move</h3>
+                <p class="step-copy">Leave with one concrete action you can finish in under 15 minutes — then track it in your Moves list.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card sample-card" aria-labelledby="sample-heading">
+            <div class="sample-head">
+              <div>
+                <p class="sample-kicker">Example reflection</p>
+                <h2 id="sample-heading" class="sample-title">What Coldmirror gives back</h2>
+              </div>
+              <div class="segmented sample-tabs" role="tablist" aria-label="Sample reflections" id="sampleTabGroup">
+                <button type="button" class="seg-btn active" data-sample="goal" role="tab" aria-selected="true">Goal</button>
+                <button type="button" class="seg-btn" data-sample="excuse" role="tab" aria-selected="false">Excuse</button>
+                <button type="button" class="seg-btn" data-sample="statement" role="tab" aria-selected="false">About me</button>
+              </div>
+            </div>
+
+            <p class="sample-quote" id="sampleQuote"></p>
+
+            <div class="sample-grid" id="sampleGrid"></div>
+
+            <div class="sample-foot">
+              <button type="button" id="trySampleBtn" class="secondary-btn">Try this prompt yourself</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ===== VIEW 2: JOURNAL ===== -->
+      <section id="view-journal" class="view" aria-labelledby="journal-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="journal-heading" class="page-title">Your Journal</h1>
+            <p class="page-subtitle">Revisit past reality checks and save the ones that hit home.</p>
+          </div>
+          <div class="section-head-actions hidden" id="journalHeadActions">
+            <button type="button" id="exportJournalBtn" class="secondary-btn">Export (.md)</button>
+            <button type="button" id="clearAllBtn" class="danger-link-btn">Clear all</button>
+          </div>
+        </div>
+
+        <div class="toolbar-row hidden" id="journalToolbar">
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="journalSearch" placeholder="Search reflections..." aria-label="Search reflections" />
+          </div>
+
+          <div class="segmented filter-tabs" role="tablist" aria-label="Filter journal entries" id="journalFilterGroup">
+            <button type="button" class="seg-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="seg-btn" data-filter="saved" role="tab" aria-selected="false">Saved</button>
+            <button type="button" class="seg-btn" data-filter="goal" role="tab" aria-selected="false">Goal</button>
+            <button type="button" class="seg-btn" data-filter="plan" role="tab" aria-selected="false">Plan</button>
+            <button type="button" class="seg-btn" data-filter="excuse" role="tab" aria-selected="false">Excuse</button>
+            <button type="button" class="seg-btn" data-filter="statement" role="tab" aria-selected="false">About me</button>
+          </div>
+        </div>
+
+        <div id="journalCountLine" class="count-line tabular"></div>
+        <div id="journalGrid" class="journal-grid"></div>
+
+        <div id="journalEmpty" class="empty-state hidden">
+          <div class="empty-art-frame">
+            <img
+              src="/src/assets/images/coldmirror_journal_empty_1797870398902.jpg"
+              alt="Neat stack of white reflection note cards tied with a blue ribbon"
+              class="empty-art-img"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <h2 class="empty-title" id="journalEmptyTitle">No reflections yet</h2>
+          <p class="empty-copy" id="journalEmptyCopy">Your reflections will appear here after your first reality check.</p>
+          <button type="button" class="primary-btn empty-cta" data-nav="reflect">Start a reflection</button>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 3: MOVES ===== -->
+      <section id="view-moves" class="view" aria-labelledby="moves-heading">
+        <div class="section-head">
+          <div>
+            <h1 id="moves-heading" class="page-title">Small Moves</h1>
+            <p class="page-subtitle">One tiny step at a time. Check off each action once you finish it.</p>
+          </div>
+        </div>
+
+        <div class="moves-overview surface-card hidden" id="movesOverview">
+          <div class="overview-metrics">
+            <div class="metric-item">
+              <span class="metric-value tabular" id="movesTotal">0</span>
+              <span class="metric-label">Total moves</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="movesDone">0</span>
+              <span class="metric-label">Completed</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="movesRate">0%</span>
+              <span class="metric-label">Follow-through</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="movesStreak">0</span>
+              <span class="metric-label">Day streak</span>
+            </div>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="movesProgressBar">
+            <div class="progress-fill" id="movesProgressFill"></div>
+          </div>
+
+          <div class="rhythm-block">
+            <span class="field-label">Last 7 days</span>
+            <div class="rhythm-grid" id="rhythmGrid" aria-label="Seven day reflection activity"></div>
+          </div>
+        </div>
+
+        <div class="toolbar-row moves-toolbar hidden" id="movesToolbar">
+          <div class="segmented filter-tabs" role="tablist" aria-label="Filter moves" id="movesFilterGroup">
+            <button type="button" class="seg-btn active" data-moves-filter="todo" role="tab" aria-selected="true">To do</button>
+            <button type="button" class="seg-btn" data-moves-filter="done" role="tab" aria-selected="false">Done</button>
+            <button type="button" class="seg-btn" data-moves-filter="all" role="tab" aria-selected="false">All</button>
+          </div>
+        </div>
+
+        <div id="movesList" class="moves-list"></div>
+
+        <div id="movesEmpty" class="empty-state hidden">
+          <h2 class="empty-title" id="movesEmptyTitle">No small moves yet</h2>
+          <p class="empty-copy" id="movesEmptyCopy">Get a reflection first and your 15-minute next step will show up here.</p>
+          <button type="button" class="primary-btn empty-cta" data-nav="reflect">Get your first move</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Coldmirror — No illusions.</p>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-tab active" data-nav="reflect">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <ellipse cx="12" cy="9" rx="6" ry="7"/>
+          <path d="M12 16v6"/>
+        </svg>
+        <span>Reflect</span>
+      </button>
+      <button type="button" class="mobile-tab" data-nav="journal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Journal</span>
+      </button>
+      <button type="button" class="mobile-tab" data-nav="moves">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>Moves</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reflection Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div id="detailModalMeta" class="result-meta-line"></div>
+        <button type="button" class="icon-close-btn" id="closeDetailModalBtn" aria-label="Close reflection">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <h2 id="detailModalTitle" class="modal-quote"></h2>
+      <div id="detailModalBody" class="result-body"></div>
+      <div class="result-actions modal-actions">
+        <button type="button" id="detailFavBtn" class="action-btn">Save</button>
+        <button type="button" id="detailCopyBtn" class="action-btn">Copy</button>
+        <button type="button" id="detailShareBtn" class="action-btn">Share card</button>
+        <button type="button" id="detailAnswerBtn" class="action-btn action-btn-accent hidden">Answer question</button>
+        <button type="button" id="detailDeleteBtn" class="danger-link-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Card Modal -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-panel share-modal-panel">
+      <div class="modal-head">
+        <h2 id="shareModalTitle" class="modal-title">Share Reflection Card</h2>
+        <button type="button" class="icon-close-btn" id="closeShareModalBtn" aria-label="Close share card">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
       </div>
 
-      <!-- Result Section -->
-      <div class="result-card hidden" id="resultSection">
-        <div class="result-header">
-          <h2>Reflection</h2>
-          <button id="tryAgainBtn" class="try-again-btn">Try another</button>
-        </div>
-
-        <div class="result-content" id="resultContent">
-          <!-- AI response will be injected here -->
+      <div class="share-style-row">
+        <span class="field-label">Card style</span>
+        <div class="segmented" role="radiogroup" aria-label="Share card theme" id="cardThemeGroup">
+          <button type="button" class="seg-btn active" data-card-theme="light" role="radio" aria-checked="true">Frost Light</button>
+          <button type="button" class="seg-btn" data-card-theme="dark" role="radio" aria-checked="false">Midnight</button>
         </div>
       </div>
 
-      <!-- Error Message -->
-      <div class="error-message hidden" id="errorMessage"></div>
-    </main>
+      <div class="canvas-preview-wrap">
+        <canvas id="shareCanvas" width="1080" height="1080" aria-label="Preview of downloadable Coldmirror reflection card"></canvas>
+      </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <p>Coldmirror — No illusions.</p>
-    </footer>
+      <div class="share-modal-actions">
+        <button type="button" id="downloadCardBtn" class="primary-btn">Download PNG</button>
+        <button type="button" id="cancelShareBtn" class="secondary-btn">Done</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
